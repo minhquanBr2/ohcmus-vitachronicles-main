@@ -1,0 +1,66 @@
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "downlevelIteration": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "baseUrl": "./src",
+    "paths": {
+      "@configs": ["./configs/index"],
+      "@configs/*": ["./configs/*"],
+
+      "@constants": ["./constants/index"],
+      "@constants/*": ["./constants/*"],
+
+      "@contexts": ["./contexts/index"],
+      "@contexts/*": ["./contexts/*"],
+
+      "@enums": ["./enums/index"],
+      "@enums/*": ["./enums/*"],
+
+      "@hooks": ["./hooks/index"],
+      "@hooks/*": ["./hooks/*"],
+
+      "@layouts": ["./layouts/index"],
+      "@layouts/*": ["./layouts/*"],
+
+      "@models": ["./models/index"],
+      "@models/*": ["./models/*"],
+
+      "@services": ["./services/index"],
+      "@services/*": ["./services/*"],
+
+      "@shared-components": ["./shared-components/index"],
+      "@shared-components/*": ["./shared-components/*"],
+      
+      "@styles/*": ["./styles/*"],
+
+      "@types": ["./types/index"],
+      "@types/*": ["./types/*"],
+
+      "@utils": ["./utils/index"],
+      "@utils/*": ["./utils/*"],
+    }
+  },
+  "include": [
+    "next-env.d.ts", 
+    "**/*.ts", 
+    "**/*.tsx", 
+    ".next/types/**/*.ts"
+, "src/utils/search-parser/search-parser.util.ts"  ],
+  "exclude": ["node_modules"]
+}

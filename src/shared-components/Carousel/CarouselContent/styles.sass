@@ -1,0 +1,55 @@
+.carousel-content
+    display: flex
+    position: relative
+    width: 100%
+    height: 100%
+    border-radius: 1.25rem
+    overflow: visible
+
+    &__curr-img
+        position: absolute
+        transform: translateX(0)
+        z-index: 2065
+        cursor: pointer
+
+    &__prev-img
+        position: absolute
+        transform: translateX(-50%) scale(0.9)
+        z-index: 2060
+        cursor: pointer
+        &:hover
+            transform: translateX(-50%) scale(0.95)
+
+    &__next-img
+        position: absolute
+        transform: translateX(50%) scale(0.9)
+        z-index: 2060
+        cursor: pointer
+        &:hover
+            transform: translateX(50%) scale(.95)
+
+    &__none-img
+        position: absolute
+        visibility: hidden
+        opacity: 0
+
+    &__back-btn , &__next-btn
+        position: absolute
+        top: 50%
+        transform: translateY(-50%)
+
+    &__back-btn
+        left: 10px
+        z-index: 2070
+
+    &__next-btn
+        right: 10px
+        z-index: 2070
+
+    &__close-btn
+        position: absolute
+        top: -60px
+        right: 5px
+
+        &:hover
+            opacity: 0.9

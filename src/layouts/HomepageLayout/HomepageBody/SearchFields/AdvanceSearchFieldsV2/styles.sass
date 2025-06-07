@@ -1,0 +1,14 @@
+@import '../../../../../styles/mixins/mixins'
+
+.advance-search-fields-v2
+    display: grid
+    grid-template-rows: 0fr
+    background: white
+    @include transition(grid-template-rows 0.15s ease-out)
+
+    &--show-advanced-search
+        grid-template-rows: 1fr
+        padding: .6875rem
+        gap: 1.5625rem
+        > div
+            padding: 5px 0rem

@@ -1,0 +1,70 @@
+.tag-input
+    display: flex
+    align-items: center
+    padding: 3px 20px 3px 20px
+    gap: 15px
+    border-radius: 5px
+    border: 1px solid transparent
+    background: transparent
+    cursor: pointer
+
+    input
+        background: transparent
+        border: none
+        outline: none
+        font-size: 14px
+        font-weight: 500
+        line-height: 24px
+        text-align: left
+        display: flex
+        padding-top: 4px
+        align-items: center
+
+    &__close-btn
+        cursor: pointer
+        height: 100%
+        display: flex
+        justify-content: center
+        align-items: center
+
+        border-radius: 50%
+        padding: .3125rem
+        margin-right: -10px
+
+        &:hover
+            svg
+                color: black
+
+    &--location
+        background: transparentize(#7F56D9, 0.5 )
+        svg
+            color: #5200BD
+        input
+            color: #5200BD
+
+    &--timeline
+        background: #34C955
+
+        svg:first-child
+            color: #005E15
+
+        input
+            color: #005E15
+
+    &--ocr
+        background: #CC2E95
+
+        svg
+            color: white
+
+        input
+            color: white
+
+    &--concept
+        background: #101828
+
+        input
+            color: white
+
+        svg
+            color: white

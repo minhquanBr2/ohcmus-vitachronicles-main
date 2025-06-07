@@ -1,0 +1,56 @@
+.homepage-header
+    // Variables
+    --homepage-header-height: 75px
+    --homepage-header-bg-color: #FFFFFF
+
+    // Styles
+    width: 100%
+    align-self: stretch
+    display: flex
+    flex-direction: row
+    justify-content: space-between
+    padding: 15px 100px
+    border: none
+
+    &__logged-in
+        display: flex
+        justify-content: center
+        align-items: center
+        gap: .9375rem
+
+        &__task, &__evaluation
+            width: 15rem
+            height: 100%
+
+            > div
+                border-radius: .3125rem
+                border: .0625rem solid #A4A4A4
+
+    &__signin
+        align-self: stretch
+        border: none
+        display: flex
+        justify-content: center
+        align-items: center
+        padding: 12px 16px 12px 16px
+        background: #323232
+        cursor: pointer
+        gap: 12px
+
+        svg
+            color: white
+            width: 1rem
+            height: 1rem
+
+        span
+            font-size: 14px
+            font-weight: 600
+            line-height: 20px
+            text-align: left
+            color: white
+
+        &:hover
+            opacity: 0.95
+
+        &:active
+            opacity: 0.8

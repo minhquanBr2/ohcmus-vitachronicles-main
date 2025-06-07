@@ -1,0 +1,236 @@
+@import '../../styles/mixins/mixins'
+
+.timeline-section
+    --timeline-section-images-justify-content: flex-start
+    --timeline-section-images-align-items: flex-start
+
+    width: 100%
+    background-color: white
+    border-radius: 1.875rem 1.875rem 0 0
+    display: flex
+    flex-direction: column
+    display: flex
+    flex-direction: column
+
+    &__header
+        border-radius: 1.875rem 1.875rem 0 0
+        border-bottom: 0.0625rem solid #cfcfcf
+        background-color: #f0f1f6
+        padding: 1.5625rem 3.125rem 1.5625rem 3.3125rem
+        display: flex
+        justify-content: space-between
+        align-items: center
+
+        &__info
+            display: flex
+            flex-direction: column
+            gap: 0.625rem
+
+            &__title
+                font-family: 'Inter', sans-serif
+                font-size: 1.375rem
+                font-weight: 600
+                line-height: 1.5rem
+                color: #323232
+                white-space: nowrap
+                overflow: hidden
+                text-overflow: ellipsis
+                text-transform: capitalize
+
+            &__subtitle
+                font-family: 'Inter', sans-serif
+                font-size: 1.125rem
+                font-weight: 400
+                line-height: 1.25rem
+                color: #475467
+                white-space: nowrap
+                overflow: hidden
+                text-overflow: ellipsis
+
+        &__tab-filter
+            display: inline-flex
+            grid-template-columns: repeat(5, 1fr)
+
+            &__tab
+                width: 6.25rem
+                background-color: transparent
+                display: flex
+                justify-content: center
+                align-items: center
+                height: 2.125rem
+                padding: 0.625rem 0.9375rem 0.625rem 0.9375rem
+                font-family: 'Inter', sans-serif
+                font-size: 0.875rem
+                line-height: 0.875rem
+                font-weight: 500
+                cursor: pointer
+                border-top-width: 0
+                border-left-width: 0
+                border-right-width: 0
+                border-bottom-width: 0.1875rem
+                border-style: solid
+                border-color: transparent
+
+            &--active
+                font-weight: 700
+                border-color: #323232
+                color: #323232
+
+    &__body
+        flex: 1
+        display: flex
+        margin-top: 1.25rem
+        padding: 0 3.65rem
+        gap: 2.375rem
+
+        &__images-wrapper
+            flex: 1
+            display: flex
+            flex-direction: column
+            align-items: stretch
+            height: auto
+
+            &__items
+                flex: 1
+                display: flex
+                gap: 0.5rem
+                justify-content: var(--timeline-section-images-justify-content)
+                align-items: var(--timeline-section-images-align-items)
+
+                webkit-flex-direction: row
+                -ms-flex-direction: row
+                flex-direction: row
+
+                -webkit-flex-wrap: wrap
+                -ms-flex-wrap: wrap
+                flex-wrap: wrap
+
+                flex-grow: 1
+                flex-shrink: 1
+                flex-basis: 0px
+                overflow-y: auto
+
+                @include scrollbars
+
+        &__panel
+            display: flex
+            flex-direction: column
+            align-items: stretch
+            height: auto
+
+            &__panel-wrapper
+                display: flex
+                flex-direction: column
+                gap: 1rem
+                padding: 0 0.25rem 0.75rem 0
+                flex: 1
+
+                @include scrollbars
+
+                &__selected-image
+                    display: flex
+                    flex-direction: column
+                    align-items: center
+
+                    &__image-wrapper
+                        width: auto
+                        max-width: 18rem
+                        height: auto
+                        aspect-ratio: 4 / 3
+                        border: 0.3125rem solid #7623b3
+                        background-color: #b2b2b2
+                        margin-top: 0.5rem
+                        margin-bottom: 0.5rem
+
+                        img
+                            width: 100%
+                            height: 100%
+                            object-fit: cover
+                            object-position: center
+                            display: block
+
+                    &__content-wrapper
+                        width: auto
+                        max-width: 18rem
+                        display: flex
+                        align-items: center
+                        justify-content: space-between
+
+                        &__content-section
+                            flex: 1
+                            min-width: 0
+                            overflow: hidden
+                            display: flex
+                            flex-direction: column
+
+                            &__title
+                                font-family: 'Inter', sans-serif
+                                font-size: 1rem
+                                font-weight: 600
+                                line-height: 1.25rem
+                                color: #323232
+                                white-space: nowrap
+                                overflow: hidden
+                                text-overflow: ellipsis
+                                margin-top: 0.5rem
+
+                            &__subtitle
+                                font-family: 'Inter', sans-serif
+                                font-size: 0.875rem
+                                font-weight: 400
+                                line-height: 1rem
+                                color: #475467
+                                white-space: nowrap
+                                overflow: hidden
+                                text-overflow: ellipsis
+                                margin-top: 0.5rem
+
+                        &__button-suffix
+                            background-color: transparent
+                            border: none
+                            border-radius: 0.25rem
+                            padding: 0.5rem
+                            min-width: 2.5rem
+                            min-height: 2.5rem
+                            max-width: 2.5rem
+                            max-height: 2.5rem
+                            display: flex
+                            justify-content: center
+                            align-items: center
+                            cursor: pointer
+                            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out
+
+                            &:hover
+                                background-color: rgba(148, 90, 190, 0.2)
+                                transform: scale(1.1)
+
+                &__map
+                    flex: 1
+                    display: flex
+                    flex-direction: column
+                    width: 100%
+
+                    &__map-wrapper
+                        display: flex
+                        flex-direction: column
+                        align-items: center
+                        justify-content: center
+                        background-color: #b2b2b2
+                        flex: 1
+
+                        &__no-location-text
+                            font-family: 'Inter', sans-serif
+                            font-size: 1.25rem
+                            line-height: 1.25rem
+                            font-weight: 600
+                            color: #323232
+                            max-width: 14.25rem
+                            text-align: center
+
+    &--loading
+        --timeline-section-images-justify-content: center
+        --timeline-section-images-align-items: center
+
+    &--loaded
+        --timeline-section-images-justify-content: flex-start
+        --timeline-section-images-align-items: flex-start

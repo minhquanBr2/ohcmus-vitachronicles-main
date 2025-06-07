@@ -1,0 +1,43 @@
+@import '../../../../styles/mixins/mixins'
+
+.timeline-section-wrapper-overlay
+    background: #000000CC
+    position: relative
+    display: grid
+    place-items: center
+    z-index: 1050
+    overflow: hidden
+
+    &__close
+        padding: .3125rem
+        border-radius: 50%
+        border: none
+        position: absolute
+        display: flex
+        flex-direction: row
+        align-items: center
+        justify-content: center
+        background: transparent
+        inset: 4% auto auto 95%
+        cursor: pointer
+
+        &:hover
+            opacity: 0.8
+
+.timeline-section-wrapper-container
+    position: absolute
+    border-radius: var(--amr-radius-xl)
+    overflow: visible
+    inset: 10% 0 0 0
+
+.timeline-section-wrapper
+    position: relative
+    display: flex
+    flex-direction: column
+    align-items: stretch
+    width: 100%
+    height: 100%
+
+    > div
+        align-self: stretch
+        flex: 1

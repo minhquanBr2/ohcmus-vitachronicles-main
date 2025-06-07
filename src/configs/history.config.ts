@@ -1,0 +1,4 @@
+export const HISTORY_CONFIG = {
+    MAX_DISPLAYED_ITEMS: 3,
+    COOKIE_NAME: 'HISTORIES'
+}

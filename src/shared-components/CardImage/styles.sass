@@ -1,0 +1,305 @@
+%scale-when-hover
+    transform: scale(1)
+
+    &:hover
+        transform: scale(1.2)
+
+.card-image
+    --overlay-view-timeline-opacity: 0
+    --overlay-like-opacity: 0
+    --overlay-dislike-opacity: 0
+    --overlay-zoom-opacity: 0
+    --reaction-border-color: transparent
+    --grid-template-columns: auto
+    --overlay-row-direction: row
+    --overlay-btn-group-padding: 0 0.6875rem 0.5rem 0.6875rem
+    --card-image-content-section-padding: 1rem
+    --overlay-btn-group-align-item: space-between
+
+    position: relative
+    display: flex
+    flex-direction: column
+    width: 18rem
+    box-shadow: 0px 7.31px 7.31px -3.66px rgba(16, 24, 40, 0.03), 0px 18.29px 21.94px -3.66px rgba(16, 24, 40, 0.08)
+    cursor: pointer
+    background-color: white
+    height: fit-content
+
+    &__image-section
+        position: relative
+        display: grid
+        gap: 0.25rem
+        grid-template-columns: var(--grid-template-columns)
+
+        &__single-item-wrapper
+            position: relative
+            width: 100%
+            background-color: #b2b2b2
+            height: 14.25rem
+            transition: transform 0.3s ease-in-out, filter 0.2s ease-in-out
+
+        &__grid-item-wrapper
+            position: relative
+            width: 100%
+            background-color: #b2b2b2
+            position: relative
+            overflow: hidden
+            transition: transform 0.3s ease-in-out, filter 0.2s ease-in-out
+
+            &:nth-child(1)
+                grid-column: span 2
+                height: 10.625rem
+
+
+            &:nth-child(2), &:nth-child(3)
+                grid-column: span 1
+                height: 5.625rem
+
+                .card-image__image-section__overlay-section
+                    &__view-timeline
+                        padding: 0.375rem
+
+                        svg
+                            width: 1.25rem
+                            height: 0.625rem
+
+                    &__btn-group
+                        padding: 0 0.5rem 0.25rem 0.5rem
+
+                        &__reaction__like, &__reaction__dislike, &__zoom
+                            svg
+                                width: 1.5rem
+                                height: 1.5rem
+
+        &__image
+            width: 100%
+            height: 100%
+            object-fit: cover
+            object-position: center
+            display: block
+            filter: none
+            transition: filter 0.2s ease-in-out
+
+        &__single-item-wrapper:hover,
+        &__grid-item-wrapper:hover
+            transform: scale(1.4)
+            z-index: 2
+
+        &__overlay-section
+            --image-selected-border-color: transparent
+            --overlay-btn-group-margin: 0    
+            --overlay-btn-view-timeline-position: 0
+            
+            display: flex
+            flex-direction: column
+            justify-content: space-between
+            position: absolute
+            top: 0
+            left: 0
+            right: 0
+            bottom: 0
+            z-index: 1
+
+            &__view-timeline
+                position: absolute
+                right: var(--overlay-btn-view-timeline-position)
+                top: var(--overlay-btn-view-timeline-position)
+                padding: 0.5rem
+                border: none
+                justify-content: space-between
+                align-items: center
+                display: flex
+                background-color: #7623b3
+                opacity: var(--overlay-view-timeline-opacity)
+                transition: opacity 0.2s ease-in-out
+                cursor: pointer
+
+                &__text
+                    font-family: 'Inter', sans-serif
+                    font-size: 0.875rem
+                    font-weight: 600
+                    line-height: 1.25rem
+
+                &__vector-icon
+                    width: 2rem
+                    height: 1.0625rem
+
+            &__btn-group
+                display: flex
+                align-items: var(--overlay-btn-group-align-item)
+                justify-content: var(--overlay-btn-group-align-item)
+                flex: 1
+                padding: var(--overlay-btn-group-padding)
+                border-width: 0.375rem
+                border-style: solid
+                margin: var(--overlay-btn-group-margin)
+                border-color: var(--reaction-border-color)
+                transition: border-color 0.2s ease-in-out
+
+                &::after
+                    content: ''
+                    z-index: -1
+                    position: absolute
+                    top: 0
+                    left: 0
+                    right: 0
+                    bottom: 0
+                    border-width: 0.375rem
+                    border-style: solid
+                    border-color: var(--image-selected-border-color)
+
+                &__reaction
+                    display: flex
+                    gap: 0.75rem
+                    flex-direction: var(--overlay-row-direction)
+                    align-items: flex-end
+
+                    &__like
+                        padding: 0
+                        background: none
+                        border: none
+                        cursor: pointer
+                        opacity: var(--overlay-like-opacity)
+                        transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out
+                        @extend %scale-when-hover
+
+                        svg
+                            display: block
+
+                        &:hover
+                            transform: scale(1.1, 1.1)
+
+                    &__dislike
+                        padding: 0
+                        background: none
+                        border: none
+                        cursor: pointer
+                        opacity: var(--overlay-dislike-opacity)
+                        transform: scale(var(--overlay-dislike-scale), var(--overlay-dislike-scale))
+                        transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out
+                        @extend %scale-when-hover
+
+                        svg
+                            display: block
+
+                &__zoom-wrapper
+                    display: flex
+                    align-items: flex-end
+                    
+                &__zoom
+                    display: flex
+                    flex-direction: column
+                    justify-content: flex-end
+                    padding: 0
+                    background: none
+                    border: none
+                    cursor: pointer
+                    opacity: var(--overlay-zoom-opacity)
+                    transform: scale(var(--overlay-zoom-scale), var(--overlay-zoom-scale))
+                    transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out
+                    @extend %scale-when-hover
+
+                    svg
+                        display: block
+            
+            &--like
+                --overlay-like-opacity: 1
+                --reaction-border-color: #34c955
+            
+            &--dislike
+                --overlay-dislike-opacity: 1
+                --overlay-row-direction: row-reverse
+                --reaction-border-color: #fc3838
+
+            &--selected
+                --image-selected-border-color: #7623b3
+                --overlay-btn-group-margin: 0.3125rem
+
+            &--selected, &--like, &--dislike
+                --overlay-btn-view-timeline-position: 0.3125rem
+
+            &--like#{&}--selected, &--dislike#{&}--selected
+                --overlay-btn-view-timeline-position: 0.625rem
+
+            &:hover
+                --overlay-view-timeline-opacity: 1
+                --overlay-like-opacity: 1
+                --overlay-dislike-opacity: 1
+                --overlay-zoom-opacity: 1
+                --overlay-row-direction: row
+
+                + img
+                    filter: brightness(70%)
+
+    &__content-wrapper
+        display: flex
+        align-items: center
+        justify-content: space-between
+        width: 100%
+        gap: 0.5rem
+
+        &__content-section
+            flex: 1
+            min-width: 0
+            overflow: hidden
+            padding: var(--card-image-content-section-padding)
+
+            &__title
+                font-family: 'Inter', sans-serif
+                font-size: 1rem
+                font-weight: 500
+                line-height: 1.225rem
+                color: #323232
+                white-space: nowrap
+                overflow: hidden
+                text-overflow: ellipsis
+
+            &__subtitle
+                font-family: 'Inter', sans-serif
+                font-size: 0.875rem
+                font-weight: 400
+                line-height: 1rem
+                color: #475467
+                white-space: nowrap
+                overflow: hidden
+                text-overflow: ellipsis
+
+        &__button-suffix
+            background-color: transparent
+            border: none
+            border-radius: 0.25rem
+            padding: 0.5rem
+            min-width: 2.5rem
+            min-height: 2.5rem
+            max-width: 2.5rem
+            max-height: 2.5rem
+            display: flex
+            justify-content: center
+            align-items: center
+            cursor: pointer
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out
+
+            &:hover
+                background-color: rgba(148, 90, 190, 0.2)
+                transform: scale(1.1)
+
+    &--small
+        --overlay-btn-group-align-item: flex-end
+        --card-image-content-section-padding: 0.4rem 0 0.4rem 1rem
+
+        width: 11.875rem
+
+        .card-image__image-section__single-item-wrapper
+            height: 9.375rem
+
+    &--big
+        --overlay-btn-group-align-item: space-between
+        --card-image-content-section-padding: 1rem
+
+        width: 18rem
+
+    &--single
+        --grid-template-columns: auto
+
+    &--grid
+        --grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)

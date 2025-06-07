@@ -1,0 +1,44 @@
+@import '../../../../styles/mixins/mixins'
+
+.input-dropdown-menu-item
+    width: 100%
+    display: flex
+
+    &__input
+        display: none
+
+    &__label
+        width: 100%
+        display: flex
+        align-items: center
+        padding: 10px 16px 10px 16px
+        gap: 12px
+        font-size: 14px
+        font-weight: 500
+        line-height: 20px
+        text-align: left
+        color: #344054
+        height: 100%
+        width: 100%
+        cursor: pointer
+        opacity: 0.95
+        @include transition(all 0.1s ease-in-out)
+
+        &__suffix
+            align-self: flex-end
+            margin-left: auto
+            font-size: 12px
+            font-weight: 400
+            line-height: 18px
+            text-align: left
+            color: #667085
+
+    &__label:hover
+        background: #F9FAFB
+        opacity: 0.95
+        color: #182230
+
+    &__input:checked+label
+        background: #F9FAFB
+        opacity: 0.95
+        color: #182230

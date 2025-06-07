@@ -1,0 +1,13 @@
+.husky
+.next
+node_modules
+
+.env
+Dockerfile
+.dockerignore
+.eslintignore
+.eslintrc.json
+.prettierrc.json
+.prettierignore
+.gitignore
+README.md

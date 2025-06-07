@@ -1,0 +1,40 @@
+.input-dropdown-menu
+    --header-menu-floating-elm-anim-time: 0.25s
+    --header-menu-floating-elm-dropdown-max-height: 206px
+    --header-menu-floating-elm-dropdown-width: 300px
+
+    width: var(--header-menu-floating-elm-dropdown-width)
+    position: absolute
+    padding: 0
+    margin: 0
+    display: grid
+    opacity: 0
+    grid-template-rows: 0fr
+    transition: grid-template-rows var(--header-menu-floating-elm-anim-time) ease-in, opacity calc(var(--header-menu-floating-elm-anim-time) * 2 / 3) ease-in
+    z-index: 1050
+    border: 1px solid #EAECF0
+    border-radius: none
+
+    &__content
+        width: 100%
+        display: flex
+        flex-direction: column
+        align-items: stretch
+        list-style: none
+        max-height: var(--header-menu-floating-elm-dropdown-max-height)
+        box-shadow: 0px 24px 48px -12px rgba(16, 24, 40, 0.18)
+        background-color: white
+        border-radius: none
+        padding: 0
+        margin: 0
+        border: none
+        overflow: hidden
+
+    &--open
+        opacity: 1
+        grid-template-rows: 1fr
+        transition: grid-template-rows var(--header-menu-floating-elm-anim-time) ease-out, opacity calc(var(--header-menu-floating-elm-anim-time) * 2 / 3) ease-out
+
+    &--open &__content
+        overflow-y: hidden
+        scroll-behavior: smooth

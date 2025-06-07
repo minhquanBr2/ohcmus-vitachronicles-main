@@ -1,0 +1,70 @@
+@import '../../../../styles/mixins/mixins'
+
+.searched-content
+    width: 100%
+    display: flex
+    flex-direction: column
+    align-self: stretch
+    align-items: stretch
+    gap: 1.5625rem
+    overflow: visible
+
+    &__title
+        align-self: stretch
+
+    &__list-item-wrapper
+        flex: 1
+        display: flex
+        flex-direction: column
+        align-items: stretch
+        gap: 1.5625rem
+        height: auto
+
+        &__items
+            flex: 1
+            position: relative
+            display: flex
+            justify-content: center
+
+            -webkit-flex-direction: row
+            -ms-flex-direction: row
+            flex-direction: row
+
+            -webkit-flex-wrap: wrap
+            -ms-flex-wrap: wrap
+            flex-wrap: wrap
+
+            flex-grow: 1
+            flex-shrink: 1
+            flex-basis: 0px
+            overflow-y: auto
+            gap: 30px
+
+            @include scrollbars
+
+            &__no-item
+                width: 12.5rem
+                height: 5rem
+                padding: 10px 10px 50px 10px
+                gap: 10px
+
+                font-size: 22px
+                font-weight: 600
+                line-height: 20px
+                text-align: center
+                color: #323232
+
+            &__no-more-item
+                display: flex
+                align-items: flex-start
+                justify-content: center
+                width: 100%
+                height: 5rem
+                padding: 10px 10px 50px 10px
+                gap: 10px
+
+                font-size: 22px
+                font-weight: 600
+                line-height: 20px
+                text-align: center
+                color: #323232

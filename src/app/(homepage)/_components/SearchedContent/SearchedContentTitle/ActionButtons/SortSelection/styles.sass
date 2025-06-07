@@ -1,0 +1,25 @@
+@import '../../../../../../../styles/mixins/mixins'
+
+.sort-selection
+    display: flex
+    gap: .3125rem
+    align-items: center
+    overflow: visible
+    
+    > label
+        cursor: pointer
+
+        svg
+            width: 3.125rem
+            height: 3.125rem
+        
+        &:hover
+            opacity: 0.9
+            transform: scale(1.1)
+            @include transition(all 0.15s ease-in-out)
+
+        > input
+            display: none
+    &--disable-grid &__grid
+        opacity: 0.2
+        pointer-events: none
