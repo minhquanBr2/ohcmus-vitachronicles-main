@@ -17,6 +17,8 @@ export function HomepageHeader() {
     setSelectedTask,
   } = useAuth();
 
+  const { userMode, setUserMode } = useHomepage();
+
   const openSignInPopup = useCallback(
     () => setOpenSignIn(true),
     [setOpenSignIn]
@@ -27,6 +29,21 @@ export function HomepageHeader() {
   return (
     <div className="homepage-header">
       <HeaderLogo />
+
+      {/* 🔽 userMode Dropdown */}
+      <InputDropdown
+        options={[
+          { value: 'novice', label: 'Novice' },
+          { value: 'expert', label: 'Expert' },
+        ]}
+        value={userMode}
+        onChange={setUserMode}
+        defaultValue="novice"
+        showDefaultText={false}
+        className="homepage-header__user-mode"
+        style={{ width: 120 }}
+      />
+
       {isSignIn ? (
         <div className="homepage-header__logged-in">
 

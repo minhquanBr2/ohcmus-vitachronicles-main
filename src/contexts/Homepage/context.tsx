@@ -26,6 +26,7 @@ type HomepageFields = {
 
 	model: string;
 	mode: string;
+	userMode: string;
 	searchResult?: SearchReponse | undefined;
 	notSearchYet?: boolean;
 	loading?: boolean;
@@ -44,6 +45,7 @@ type HomepageFields = {
 	setSearch: (value: string) => void;
 	setModel: (value: string) => void;
 	setMode: (value: string) => void;
+	setUserMode: (value: string) => void;
 	setSearchResult?: (res: SearchReponse | undefined) => void;
 	setNotSearchYet?: (value: boolean) => void;
 	setLoading?: (value: boolean) => void;
@@ -94,6 +96,7 @@ export const HomepageContext = createContext<HomepageFields>({
 
 	model: '',
 	mode: '',
+	userMode: 'novice',
 	selectedImages: [],
 	selectedImagesTimeline: [],
 	likeImages: [],
@@ -109,6 +112,7 @@ export const HomepageContext = createContext<HomepageFields>({
 
 	setModel: (value: string) => { },
 	setMode: (value: string) => { },
+	setUserMode: (value: 'novice' | 'expert') => { },
 	setSelectedImages: (value: string[]) => { },
 	setSelectedImagesTimeline: (value: string[]) => { },
 	setDislikeImages: (value: string[]) => { },

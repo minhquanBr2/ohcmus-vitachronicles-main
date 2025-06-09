@@ -171,7 +171,7 @@ export function TimelineSection({
             images: [
               {
                 id: item.record_id,
-                path: item.img_link.replace("158.37.65.49", "10.0.1.21"),
+                path: item.img_link.replace("158.37.65.49", "server.selab.edu.vn"),
                 name: item.image_id,
                 location: item.location, 
                 selected: false,

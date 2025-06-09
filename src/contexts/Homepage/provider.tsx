@@ -54,6 +54,7 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
 
   const [model, setModel] = useState("LSC_ensemble");
   const [mode, setMode] = useState("moment");
+  const [userMode, setUserMode] = useState("novice");
   const [searchResult, setSearchResult] = useState<SearchReponse | undefined>();
   const [notSearchYet, setNotSearchYet] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -529,6 +530,8 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
         setModel,
         mode,
         setMode,
+        userMode,
+        setUserMode,
         searchResult,
         setSearchResult,
         notSearchYet,
@@ -593,7 +596,7 @@ function transformResponse(data: any): SearchReponse | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace("158.37.65.49", "10.0.1.21"),
+        path: item.img_link.replace("158.37.65.49", "server.selab.edu.vn"),
         time: item.time,
         activity: item.activity,
         image_id: item.image_id,
@@ -629,7 +632,7 @@ function transformResponseFeedback(data: any): SearchReponse[] | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace("158.37.65.49", "10.0.1.21"),
+        path: item.img_link.replace("158.37.65.49", "server.selab.edu.vn"),
         time: item.time,
         activity: item.activity,
         image_id: item.image_id,
@@ -648,7 +651,7 @@ function transformResponseFeedback(data: any): SearchReponse[] | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace("158.37.65.49", "10.0.1.21"),
+        path: item.img_link.replace("158.37.65.49", "server.selab.edu.vn"),
         time: item.time,
         activity: item.activity,
         image_id: item.image_id,

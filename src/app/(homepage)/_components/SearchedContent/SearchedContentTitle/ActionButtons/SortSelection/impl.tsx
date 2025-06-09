@@ -25,13 +25,15 @@ export function SortSelection({ value, onChange }: SortSelectionProps) {
     }, [onChange, value, localValue]);
 
     useEffect(() => {
-        if (mode === 'similar') {
-            setLocalValue('single');
-        }
+        // mode is not important anymore
+        setLocalValue('single');
+        // if (mode === 'similar') {
+        //     setLocalValue('single');
+        // }
     }, [mode]);
     // console.log(mode);
     return (
-        <div className={`sort-selection ${mode === 'similar' && 'sort-selection--disable-grid'}`}>
+        <div className={`sort-selection`}>
             <label htmlFor="single">
                 {singleIcon}
                 <input
