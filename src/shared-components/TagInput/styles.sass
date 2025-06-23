@@ -1,24 +1,57 @@
-.tag-input
-    display: flex
+.tag-input    
+    display: inline-flex
     align-items: center
-    padding: 3px 20px 3px 20px
-    gap: 15px
-    border-radius: 5px
-    border: 1px solid transparent
-    background: transparent
+    gap: 6px
+    padding: 6px 10px
+    border-radius: 32px
+    background-color: #34C955  // or whatever green you're using
+    max-width: fit-content
+    height: auto
+    line-height: 1
+    white-space: nowrap
+    font-size: 14px
+    font-weight: 500
+    color: #fff
     cursor: pointer
+    position: relative
 
-    input
-        background: transparent
+    input,
+    .react-datepicker-wrapper
+        font-size: inherit
         border: none
-        outline: none
-        font-size: 14px
-        font-weight: 500
-        line-height: 24px
-        text-align: left
+        background: transparent
+        color: inherit
+        text-align: center
+        padding: 0
+        margin: 0
+        width: auto
+        min-width: 80px  // prevents collapse for empty value
+        text-align: center
+
+    &__calendar-wrapper
         display: flex
-        padding-top: 4px
+        flex-direction: column
         align-items: center
+        width: 96px
+
+    &__calendar-wrapper__mode-toggle
+        display: flex
+        justify-content: center
+        gap: 4px
+        margin-bottom: 4px
+
+    button
+      font-size: 12px
+      padding: 2px 6px
+      background: white
+      color: #333
+      border: none
+      border-radius: 4px
+      cursor: pointer
+
+      &.active
+        background: #aaa
+        color: white
 
     &__close-btn
         cursor: pointer

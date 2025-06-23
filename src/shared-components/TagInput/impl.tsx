@@ -1,7 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import DatePicker from "react-datepicker";
+import dayjs from "dayjs";
 import { CloseIcon, TimelineIcon } from "./Icons";
+import "react-datepicker/dist/react-datepicker.css";
 import "./styles.sass";
 import { TagInputProps } from "./types";
 
@@ -15,47 +18,81 @@ export function TagInput({
   className,
   style,
 }: TagInputProps) {
-  // const [localValue, setLocalValue] = useState("");
   const inputSearchRef = useRef<HTMLInputElement>(null);
+  const [mode, setMode] = useState<"date" | "month">("month");
 
-  // onChange function for search input
-  const onChangeSearchText = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      onChange(id, event.target.value);
-    },
-    [inputSearchRef],
-  );
+  const handleDateChange = (date: Date) => {
+    const formatted =
+      mode === "month"
+        ? dayjs(date).format("YYYY-MM")
+        : dayjs(date).format("YYYY-MM-DD");
+    onChange(id, formatted);
+  };
+
   const onClickTag = useCallback(() => inputSearchRef.current?.focus(), []);
 
   useEffect(() => {
-    if (inputSearchRef.current) {
-      inputSearchRef.current.style.width =
-        (value.length + 1) * 8 + 'px';
+    if (inputSearchRef.current && tagInputType !== "timeline") {
+      inputSearchRef.current.style.width = (value.length + 1) * 8 + "px";
     }
-  }, [value]);
+  }, [value, tagInputType]);
 
-  // useEffect(() => {
-  //   onClickTag();
-  // }, []);
+  const selectedDate = value
+    ? new Date(value + (mode === "month" && value.length === 7 ? "-01" : ""))
+    : new Date("2019-09-01");
 
   return (
-    <button
+    <div
       className={`tag-input tag-input--${tagInputType} ${className || ""}`}
       style={style}
       onClick={onClickTag}
       tabIndex={1}
     >
       {prefixElm ? prefixElm : <TimelineIcon />}
-      <input
-        type="text"
-        value={value}
-        onChange={onChangeSearchText}
-        ref={inputSearchRef}
-        style={{ width: '4px' }}
-      />
-      <div className="tag-input__close-btn" onClick={() => onRemove(id)} >
+
+      {tagInputType === "timeline" ? (
+        <div className="tag-input__calendar-wrapper">
+          <div className="tag-input__calendar-wrapper__mode-toggle">
+            <button
+              className={mode === "date" ? "active" : ""}
+              onClick={(e) => {
+                e.stopPropagation();
+                setMode("date");
+              }}
+            >
+              Date
+            </button>
+            <button
+              className={mode === "month" ? "active" : ""}
+              onClick={(e) => {
+                e.stopPropagation();
+                setMode("month");
+              }}
+            >
+              Month
+            </button>
+          </div>
+          <DatePicker
+            selected={selectedDate}
+            onChange={handleDateChange}
+            dateFormat={mode === "month" ? "yyyy-MM" : "yyyy-MM-dd"}
+            showMonthYearPicker={mode === "month"}
+            placeholderText={mode === "month" ? "Select month" : "Select date"}
+          />
+        </div>
+      ) : (
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(id, e.target.value)}
+          ref={inputSearchRef}
+          style={{ width: "4px" }}
+        />
+      )}
+
+      <div className="tag-input__close-btn" onClick={() => onRemove(id)}>
         <CloseIcon />
       </div>
-    </button>
+    </div>
   );
 }

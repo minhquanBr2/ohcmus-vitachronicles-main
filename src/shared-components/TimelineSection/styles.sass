@@ -91,9 +91,9 @@
             height: auto
 
             &__items
-                flex: 1
-                display: flex
-                gap: 0.5rem
+                display: grid
+                gap: 1rem
+                grid-template-columns: repeat(4, minmax(240px, 1fr))
                 justify-content: var(--timeline-section-images-justify-content)
                 align-items: var(--timeline-section-images-align-items)
 
@@ -234,3 +234,9 @@
     &--loaded
         --timeline-section-images-justify-content: flex-start
         --timeline-section-images-align-items: flex-start
+
+.timeline-section--novice .timeline-section__body__images-wrapper__items
+    grid-template-columns: repeat(4, minmax(240px, 1fr))
+
+.timeline-section--expert .timeline-section__body__images-wrapper__items
+    grid-template-columns: repeat(5, minmax(200px, 1fr))

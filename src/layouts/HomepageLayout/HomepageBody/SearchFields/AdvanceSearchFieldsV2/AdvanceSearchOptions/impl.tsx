@@ -2,18 +2,46 @@
 import { HISTORY_CONFIG, SEARCH_TAG_CONFIG } from '@configs';
 import { useHomepage } from '@contexts';
 import { HistorySearch, Tag } from '@shared-components';
-import { useCallback, useLayoutEffect, useRef } from 'react';
+import { useCallback, useLayoutEffect, useRef, useMemo } from 'react';
 import {v4} from 'uuid';
 import './styles.sass';
 
 export function AdvanceSearchOptions() {
-  const { onAddAdvancedSearch, search, setSearchLength, history, removeHistory, onLoadSearch } = useHomepage();
+  const { onAddAdvancedSearch, search, setSearchLength, history, removeHistory, onLoadSearch, advances } = useHomepage();
   const spanRef = useRef<HTMLSpanElement>(null);
 
-  const onClickTimeline = useCallback(() => onAddAdvancedSearch(SEARCH_TAG_CONFIG.TIMELINE.id + v4()), [onAddAdvancedSearch]);
-  const onClickLocation = useCallback(() => onAddAdvancedSearch(SEARCH_TAG_CONFIG.LOCATION.id + v4()), [onAddAdvancedSearch]);
-  const onClickOCR = useCallback(() => onAddAdvancedSearch(SEARCH_TAG_CONFIG.OCR.id + v4()), [onAddAdvancedSearch]);
-  const onClickConcept = useCallback(() => onAddAdvancedSearch(SEARCH_TAG_CONFIG.CONCEPT.id + v4()), [onAddAdvancedSearch]);
+  // Extract active tag types from search
+  const activeTagTypes = useMemo(() => {
+    return Object.entries(advances)
+      .filter(([_, tags]) => tags.length > 0)
+      .map(([type]) => type); // ["timeline", "ocr"]
+  }, [advances]);
+
+  const isDisabled = (type: string) => activeTagTypes.includes(type);
+
+  const onClickTimeline = useCallback(() => {
+    if (!isDisabled(SEARCH_TAG_CONFIG.TIMELINE.id)) {
+      onAddAdvancedSearch(SEARCH_TAG_CONFIG.TIMELINE.id + '-' + v4());
+    }
+  }, [activeTagTypes]);
+
+  const onClickLocation = useCallback(() => {
+    if (!isDisabled(SEARCH_TAG_CONFIG.LOCATION.id)) {
+      onAddAdvancedSearch(SEARCH_TAG_CONFIG.LOCATION.id + '-' + v4());
+    }
+  }, [activeTagTypes]);
+
+  const onClickOCR = useCallback(() => {
+    if (!isDisabled(SEARCH_TAG_CONFIG.OCR.id)) {
+      onAddAdvancedSearch(SEARCH_TAG_CONFIG.OCR.id + '-' + v4());
+    }
+  }, [activeTagTypes]);
+
+  const onClickConcept = useCallback(() => {
+    if (!isDisabled(SEARCH_TAG_CONFIG.CONCEPT.id)) {
+      onAddAdvancedSearch(SEARCH_TAG_CONFIG.CONCEPT.id + '-' + v4());
+    }
+  }, [activeTagTypes]);
 
   useLayoutEffect(() => {
     if (spanRef.current) {
@@ -28,18 +56,38 @@ export function AdvanceSearchOptions() {
           Add Parameters (optional)
         </p>
         <div className='advance-search-options__paramenter-container__content'>
-          <Tag tagType='timeline' onClick={onClickTimeline}>
+          <Tag 
+            tagType='timeline' 
+            onClick={onClickTimeline} 
+            disabled={isDisabled(SEARCH_TAG_CONFIG.TIMELINE.id)} 
+            className={isDisabled(SEARCH_TAG_CONFIG.TIMELINE.id) ? 'advance-search-options__tag--disabled' : ''}
+          >
             Time
           </Tag>
-          <Tag tagType='location' onClick={onClickLocation}>
+          <Tag 
+            tagType='location' 
+            onClick={onClickLocation} 
+            disabled={isDisabled(SEARCH_TAG_CONFIG.LOCATION.id)} 
+            className={isDisabled(SEARCH_TAG_CONFIG.LOCATION.id) ? 'advance-search-options__tag--disabled' : ''}
+          >
             Location
           </Tag>
-          <Tag tagType='ocr' onClick={onClickOCR}>
+          <Tag 
+            tagType='ocr' 
+            onClick={onClickOCR} 
+            disabled={isDisabled(SEARCH_TAG_CONFIG.OCR.id)} 
+            className={isDisabled(SEARCH_TAG_CONFIG.OCR.id) ? 'advance-search-options__tag--disabled' : ''}
+          >
             OCR
           </Tag>
-          <Tag tagType='concept' onClick={onClickConcept}>
+          {/* <Tag 
+            tagType='concept' 
+            onClick={onClickConcept} 
+            disabled={isDisabled(SEARCH_TAG_CONFIG.CONCEPT.id)} 
+            className={isDisabled(SEARCH_TAG_CONFIG.CONCEPT.id) ? 'advance-search-options__tag--disabled' : ''}
+          >
             Concept
-          </Tag>
+          </Tag> */}
         </div>
       </div>
 

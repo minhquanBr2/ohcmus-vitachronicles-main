@@ -17,100 +17,75 @@ import { useEffect, useRef } from "react";
 import "./styles.sass";
 
 export function QAPopUp() {
-  const { openQAPopUp, setOpenQAPopUp, qa, setQa, submit } = useHomepage();
+  const { openQAPopUp, setOpenQAPopUp, qa, setQa, submit, qaButtonRef } = useHomepage();
 
   const describedById = useId();
   const labeledById = useId();
-  const qaPopUpRef = useRef<HTMLDivElement>(null);
 
   const { refs, context } = useFloating({
     open: openQAPopUp,
     onOpenChange: setOpenQAPopUp,
+    placement: "bottom", // anchored below the button
   });
+
+  // 🔧 Manually bind the reference on mount
+  useEffect(() => {
+    if (qaButtonRef?.current) {
+      refs.setReference(qaButtonRef.current);
+    }
+  }, [qaButtonRef, refs]);
 
   const click = useClick(context);
   const dismiss = useDismiss(context, {
     outsidePressEvent: "mousedown",
     escapeKey: true,
   });
-  const role = useRole(context, {
-    role: "dialog",
-  });
+  const role = useRole(context, { role: "dialog" });
 
   const { getFloatingProps } = useInteractions([click, dismiss, role]);
   const { isMounted, styles } = useTransitionStyles(context, {
     duration: 200,
     initial: {
       opacity: 0,
-      transform: "translateY(100%)",
+      transform: "translateY(10px)",
     },
     close: {
       opacity: 0,
-      transform: "translateY(100%)",
+      transform: "translateY(10px)",
     },
     common: {
-      transformOrigin: "bottom",
+      transformOrigin: "top",
     },
   });
 
-  useEffect(() => {
-    const handleKeyDown = (e: globalThis.KeyboardEvent) => {
-      if (e.key === "Enter" && openQAPopUp && qa !== "") {
-        // qa(username, password);
-        submit("qa", true);
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-  }, []);
+  if (!isMounted) return null;
+
+  console.log("QAPopUp rendered");
 
   return (
-    isMounted && (
-      <FloatingPortal>
-        <FloatingOverlay
-          className="qa-overlay"
-          lockScroll
-          style={{
-            overflow: "hidden",
-          }}
-        >
-          <FloatingFocusManager
-            modal={true}
-            context={context}
-            initialFocus={-1}
-          >
-            <div
-              className="qa-wrapper"
-              ref={refs.setFloating}
-              {...getFloatingProps()}
-            >
-              <div
-                ref={qaPopUpRef}
-                className={`qa`}
-                aria-describedby={describedById}
-                aria-label={labeledById}
-                style={styles}
-              >
-                <p className="qa__title">Q/A Submission</p>
-                <SearchField
-                  placeholder="Enter text"
-                  className="qa__input-field"
-                  value={qa}
-                  onChange={setQa}
-                />
-
-                <Button
-                  className="qa__login-btn"
-                  onClick={() => submit("qa", true)}
-                  suffixElm="submit"
-                  disabled={qa === ""}
-                >
-                  Submit
-                </Button>
-              </div>
-            </div>
-          </FloatingFocusManager>
-        </FloatingOverlay>
-      </FloatingPortal>
-    )
+    <div
+      ref={refs.setFloating}
+      className="qa"
+      style={styles}
+      {...getFloatingProps()}
+      aria-describedby={describedById}
+      aria-label={labeledById}
+    >
+      <p className="qa__title">Q/A Submission</p>
+      <SearchField
+        placeholder="Enter text"
+        className="qa__input-field"
+        value={qa}
+        onChange={setQa}
+      />
+      <Button
+        className="qa__login-btn"
+        onClick={() => submit("qa", true)}
+        suffixElm="submit"
+        disabled={qa === ""}
+      >
+        Submit
+      </Button>
+    </div>
   );
 }

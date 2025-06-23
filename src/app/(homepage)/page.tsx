@@ -160,11 +160,11 @@ export default function HomePage() {
       <SearchedContent
         items={listImages}
         className={`homepage__${notSearchYet ? "hide" : "show"}-search-content`}
-      />
+      >
+      </SearchedContent>
 
       <SigninPopUp open={openSignIn} onClose={onCloseSignIn} />
 
-      <QAPopUp />
       <LoadingOverlay />
     </div>
   );

@@ -42,7 +42,6 @@
         display: flex
         align-self: stretch
         gap: .6875rem
-        border: none
 
         &__prefix
             top: 50%
@@ -62,8 +61,10 @@
             font-weight: 400
             color: #A4A4A4
             padding: .3125rem .6875rem
-            border: none
             transition: padding 0.15s ease-in-out
+            border: none
+            border-radius: 96px
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3)  // 👈 soft shadow
 
             &:focus
                 color: #323232

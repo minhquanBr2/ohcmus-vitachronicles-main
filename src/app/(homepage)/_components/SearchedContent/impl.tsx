@@ -4,6 +4,7 @@ import { CardImage, Loading } from '@shared-components';
 import { SearchedContentTitle } from './SearchedContentTitle';
 import './styles.sass';
 import { SearchedContentProps } from './types';
+import { QAPopUp } from '../QAPopUp';
 
 export function SearchedContent({ items, className, style }: SearchedContentProps) {
     const { displayType, setDisplayType } = useHomepage();
@@ -46,5 +47,6 @@ export function SearchedContent({ items, className, style }: SearchedContentProp
                     </div>
                 </>
         }
+        <QAPopUp />
     </div >
 }

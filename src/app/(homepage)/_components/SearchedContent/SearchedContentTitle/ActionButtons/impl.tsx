@@ -1,7 +1,7 @@
 "use client";
 import { useHomepage } from "@contexts";
 import { Button, InputDropdown } from "@shared-components";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { SortSelection } from "./SortSelection";
 import "./styles.sass";
 import { ActionButtonsProps } from "./types";
@@ -19,10 +19,17 @@ export function ActionButtons({
     likeImages,
     dislikeImages,
     onSubmitFeedback,
+    qaButtonRef,
     setOpenQAPopUp,
     submit,
   } = useHomepage();
+
   const onSubmit = useCallback(() => submit("search-page", false), [submit]);
+
+  // ✅ New: Open Q&A popup
+  const openQAPopup = () => {
+    setOpenQAPopUp(true);
+  };
 
   useEffect(() => {
     if (userMode === 'novice' && viewValue !== 'single') {
@@ -32,6 +39,17 @@ export function ActionButtons({
 
   return (
     <div className="action-buttons">
+      <Button
+        className="action-buttons__submit-qa-btn"
+        onClick={openQAPopup}
+      >
+        <div className="button__content">
+          <span className="button__content__children">
+            Q&A
+          </span>
+        </div>
+      </Button>
+      
       <Button
         className="action-buttons__submit-btn"
         disabled={!(Array.isArray(selectedImages) && selectedImages.length > 0)}

@@ -99,7 +99,7 @@ export function HomepageHeader() {
         </div>
       ) : (
         <button className="homepage-header__signin" onClick={openSignInPopup}>
-          <svg
+          {/* <svg
             width="24"
             height="24"
             viewBox="0 0 24 24"
@@ -114,8 +114,8 @@ export function HomepageHeader() {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-          </svg>
-          <span>Sign in</span>
+          </svg> */}
+          <span>Login</span>
         </button>
       )}
     </div>

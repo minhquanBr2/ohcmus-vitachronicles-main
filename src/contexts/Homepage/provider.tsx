@@ -7,7 +7,7 @@ import { useAuth } from "@contexts/Auth";
 import { useNotification } from "@contexts/Notifcation";
 import { ClientSideCookieClient } from "@utils";
 import axios from "axios";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import {
   AdvanceSearches,
   HistoryProps,
@@ -39,7 +39,8 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
   const [loadingSubmit, setLoadingSubmit] = useState(false);
   const [qa, setQa] = useState("");
   const [openQAPopUp, setOpenQAPopUp] = useState(false);
-  const [showAdvancedSearches, setShowAdvancedSearches] = useState(false);
+  const [showAdvancedSearches, setShowAdvancedSearches] = useState(false);  
+  const qaButtonRef = useRef(null); // 🔧 Add this line
 
   const [displayType, setDisplayType] = useState("single");
   const [search, setSearch] = useState("");
@@ -361,6 +362,8 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
       setLoading(true);
       setShowAdvancedSearches(false);
 
+      console.log("advances", advances);
+
       axios
         .post("http://158.37.65.49:8002/search/search_with_text_query", {
           dataset: "lsc24",
@@ -570,6 +573,7 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
         setQa,
         openQAPopUp,
         setOpenQAPopUp,
+        qaButtonRef,
 
         showAdvancedSearches,
         setShowAdvancedSearches,
@@ -596,7 +600,7 @@ function transformResponse(data: any): SearchReponse | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace("158.37.65.49", "server.selab.edu.vn"),
+        path: item.img_link.replace(":20716", ":8005"),
         time: item.time,
         activity: item.activity,
         image_id: item.image_id,
@@ -632,7 +636,7 @@ function transformResponseFeedback(data: any): SearchReponse[] | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace("158.37.65.49", "server.selab.edu.vn"),
+        path: item.img_link.replace(":20716", ":8005"),
         time: item.time,
         activity: item.activity,
         image_id: item.image_id,
@@ -651,7 +655,7 @@ function transformResponseFeedback(data: any): SearchReponse[] | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace("158.37.65.49", "server.selab.edu.vn"),
+        path: item.img_link.replace(":20716", ":8005"),
         time: item.time,
         activity: item.activity,
         image_id: item.image_id,

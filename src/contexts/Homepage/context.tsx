@@ -71,6 +71,7 @@ type HomepageFields = {
 	setQa: (value: string) => void;
 	openQAPopUp: boolean;
 	setOpenQAPopUp: (value: boolean) => void;
+	qaButtonRef: React.RefObject<HTMLButtonElement>;
 
 	history: HistoryProps[];
 

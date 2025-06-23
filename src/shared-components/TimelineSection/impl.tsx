@@ -29,6 +29,7 @@ export function TimelineSection({
     setOpenCarousel,
     setSelectedImagesTimeline,
     submit,
+    userMode,
   } = useHomepage();
 
   const { notify } = useNotification();
@@ -46,14 +47,16 @@ export function TimelineSection({
     name: string;
     path: string;
     location: string;
+    latitude: number;
+    longitude: number;
   } | null>(null);
   const [location, setLocation] = useState<{
-    lat: number;
-    lon: number;
+    latitude: number;
+    longitude: number;
     location: string;
-  }>({ lat: 0, lon: 0, location: "" });
+  }>({ latitude: 0, longitude: 0, location: "" });
   const [locationHistory, setLocationHistory] = useState<
-    { [key: string]: { lat: number; lon: number; location: string } }[]
+    { [key: string]: { latitude: number; longitude: number; location: string } }[]
   >([]);
   const [fetchingData, setFetchingData] = useState<boolean>(false);
   const [loadingLocation, setLoadingLocation] = useState<boolean>(false);
@@ -84,20 +87,21 @@ export function TimelineSection({
     setCardImageList((prev) => {
       if (!prev) return prev;
 
-      let selectedImageMeta: { id: string; path: string; lat: number; lon: number; location: string; time: string; date: string } | null = null;
+      let selectedImageMeta: { id: string; path: string; latitude: number; longitude: number; location: string; time: string; date: string } | null = null;
 
       const updated = prev.map((item) => ({
         ...item,
         images: item.images.map((img) => {
           const isSelected = img.id === imageId && !img.selected;
           if (isSelected) {
+            console.log(img);
             selectedImageMeta = {
               id: img.id,
               name: img.name,
               path: img.path,
-              lat: img.lat ?? 0,
-              lon: img.lon ?? 0,
-              location: img.location ?? "",
+              latitude: img.latitude,
+              longitude: img.longitude,
+              location: img.location,
             };
           }
           return {
@@ -108,15 +112,16 @@ export function TimelineSection({
       }));
 
       if (selectedImageMeta) {
+        console.log("Selected Image Meta:", selectedImageMeta);
         setLatestImgSelected(selectedImageMeta);
         setLocation({
-          lat: selectedImageMeta.lat,
-          lon: selectedImageMeta.lon,
+          latitude: selectedImageMeta.latitude,
+          longitude: selectedImageMeta.longitude,
           location: selectedImageMeta.location,
         });
       } else {
         setLatestImgSelected(null);
-        setLocation({ lat: 0, lon: 0, location: "" });
+        setLocation({ latitude: 0, longitude: 0, location: "" });
       }
 
       return updated;
@@ -171,9 +176,11 @@ export function TimelineSection({
             images: [
               {
                 id: item.record_id,
-                path: item.img_link.replace("158.37.65.49", "server.selab.edu.vn"),
+                path: item.img_link.replace(":20716", ":8005"),
                 name: item.image_id,
-                location: item.location, 
+                location: item.location ?? "", 
+                latitude: item.latitude ?? 41,
+                longitude: item.longitude ?? 29,
                 selected: false,
               },
             ],
@@ -230,8 +237,8 @@ export function TimelineSection({
   // get location of the selected image from metadata
   useEffect(() => {
     if (latestImgSelected === null) {
-      setLocation({ lat: 0, lon: 0, location: "" });
-      setLoadingLocation(false);
+      setLocation({ latitude: 0, longitude: 0, location: "" });
+      setLoadingLocation(true);
       return;
     }
 
@@ -246,7 +253,13 @@ export function TimelineSection({
       return;
     }
 
-    setLoadingLocation(true);
+    setLocation({
+      latitude: latestImgSelected.latitude,
+      longitude: latestImgSelected.longitude,
+      location: latestImgSelected.location,
+    });
+
+    setLoadingLocation(false);
     
   }, [latestImgSelected]);
 
@@ -255,6 +268,7 @@ export function TimelineSection({
       className={`
                 timeline-section
                 timeline-section--${fetchingData ? "loading" : "loaded"}
+                timeline-section--${userMode}
                 ${className || ""}
             `}
       style={style}
@@ -350,9 +364,8 @@ export function TimelineSection({
               <div className="timeline-section__body__panel__panel-wrapper__map__map-wrapper">
                 {latestImgSelected !== null && !loadingLocation ? (
                   <Map
-                    latitude={location.lat}
-                    longitude={location.lon}
-                    location={location.location}
+                    latitude={location.latitude}
+                    longitude={location.longitude}
                   />
                 ) : latestImgSelected !== null && loadingLocation ? (
                   <Loading />
