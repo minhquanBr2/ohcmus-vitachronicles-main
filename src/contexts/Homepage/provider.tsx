@@ -62,10 +62,9 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
   const [enableFetchText, setEnableFetchText] = useState(false);
   const [stateId, setStateId] = useState<string | null>(null);
 
-  const [selectedImages, setSelectedImages] = useState<string[]>([]);
-  const [selectedImagesTimeline, setSelectedImagesTimeline] = useState<
-    string[]
-  >([]);
+  const [selectedImages, setSelectedImages] = useState<{ id: string; name: string }[]>([]);
+  const [selectedImagesTimeline, setSelectedImagesTimeline] = useState<{ id: string; name: string }[]>([]);
+
   const [likeImages, setLikeImages] = useState<string[]>([]);
   const [dislikeImages, setDislikeImages] = useState<string[]>([]);
 
@@ -73,7 +72,7 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
   const [selectedZoomCluster, setSelectedZoomCluster] = useState<
     ImageResponse[]
   >([]);
-  const [selectedViewTimeline, setSelectedViewTimeline] = useState<string>("");
+  const [selectedViewTimeline, setSelectedViewTimeline] = useState<{ id: string; name: string; location: string; date: string; time: string } | null>(null);
   const [openCarousel, setOpenCarousel] = useState(false);
   const [openTimeline, setOpenTimeline] = useState(false);
 
@@ -277,12 +276,14 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
       page: "section-timeline" | "search-page" | "qa" = "search-page",
       isqa: boolean = false
     ) => {
-      const ids =
+      const names =
         page === "search-page"
-          ? selectedImages
+          ? selectedImages.map((item) => item.name)
           : page === "section-timeline"
-            ? selectedImagesTimeline
+            ? selectedImagesTimeline.map((item) => item.name)
             : [];
+
+      console.log("selectedImages", selectedImages);
 
       // console.log(ids)
       const session = ClientSideCookieClient.get(SESSION_COOKIE);
@@ -309,8 +310,8 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
                       text: qa,
                     },
                   ]
-                  : ids.map((id) => ({
-                    mediaItemName: id,
+                  : names.map((name) => ({
+                    mediaItemName: name,
                   })),
               },
             ],
@@ -356,6 +357,54 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
     ]
   );
 
+
+  const submitSingleImage = useCallback((imageName: string) => {
+    const session = ClientSideCookieClient.get(SESSION_COOKIE);
+
+    if (!isSignIn || !session) {
+      notify("Please sign in first", "error");
+      setOpenSignIn(true);
+      return;
+    }
+
+    if (loadingSubmit) {
+      notify("Please wait while submitting", "warn");
+      return;
+    }
+
+    setLoadingSubmit(true);
+
+    axios
+      .post(
+        `https://vbs.videobrowsing.org/api/v2/submit/${selectedEvaluation}?session=${session}`,
+        {
+          answerSets: [
+            {
+              taskId: selectedTask,
+              answers: [{ mediaItemName: imageName }],
+            },
+          ],
+        }
+      )
+      .then((response) => {
+        notify(
+          `Submission ${response.data.status ? "completed!" : "got error!"} - ${response.data.description}`,
+          "info"
+        );
+      })
+      .catch((error) => {
+        if (error.response) {
+          notify(`Submission error - ${error.response.data.description}`, "error");
+        } else {
+          notify(`Submission error - ${error}`, "error");
+        }
+      })
+      .finally(() => {
+        setQa?.(""); // optional
+        setLoadingSubmit(false);
+      });
+  }, [isSignIn, selectedEvaluation, selectedTask, loadingSubmit]);
+
   useEffect(() => {
     if (enableFetchText && !loading) {
       setNotSearchYet(false);
@@ -369,6 +418,7 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
           dataset: "lsc24",
           model: "clips",
           text_query: search,
+          display_window_size: 1,
           filters: {
             date: advances[SEARCH_TAG_CONFIG.TIMELINE.id].map(item => item.value)[0],
             location: advances[SEARCH_TAG_CONFIG.LOCATION.id].map(item => item.value)[0],
@@ -567,6 +617,7 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
         setOpenTimeline,
         onSubmitFeedback,
         submit,
+        submitSingleImage,
         loadingSubmit,
         setLoadingSubmit,
         qa,
@@ -595,24 +646,74 @@ function transformResponse(data: any): SearchReponse | undefined {
   const dummyStateId = "dummy-state-id";
   const dummyMode = "text"; // or "moment", depending on your application
 
-  const transformedResults = data.data.map((item: any, idx: number) => ({
-    cluster_name: item.location,
-    image_list: [
-      {
-        id: item.record_id,
-        path: item.img_link.replace(":20716", ":8005"),
-        time: item.time,
-        activity: item.activity,
-        image_id: item.image_id,
-        ocr: item.ocr,
-        location: item.location,
-        video_id: item.video_id,
-        date: item.date,
-        score: item.score,
-        neighbors: item.neighbors || [],
-      },
-    ],
-  }));
+  // const transformedResults = data.data.map((item: any, idx: number) => ({
+  //   cluster_name: item.location,
+  //   image_list: [
+  //     {
+  //       id: item.record_id,
+  //       path: item.img_link.replace(":20716", ":8005").replace("jpg", "webp"),
+  //       time: item.time,
+  //       activity: item.activity,
+  //       image_id: item.image_id,
+  //       ocr: item.ocr,
+  //       location: item.location,
+  //       video_id: item.video_id,
+  //       date: item.date,
+  //       score: item.score,
+  //       neighbors: item.neighbors || [],
+  //     },
+  //   ],
+  // }));
+
+  const transformedResults = data.data.map((item: any, idx: number) => {
+    const neighbors = item.neighbors || [];
+
+    // Original image
+    const originalImage = {
+      id: item.record_id,
+      name: item.image_id.split("/").pop(),
+      path: item.img_link.replace(":20716", ":8005").replace("jpg", "webp"),
+      activity: item.activity,
+      ocr: item.ocr,
+      location: item.location,
+      video_id: item.video_id,
+      date: item.date,
+      time: item.time,
+      score: item.score,
+      neighbors: neighbors,
+    };
+
+    // Neighbor[0]
+    const neighbor0 = neighbors[0]
+      ? {
+          id: neighbors[0].record_id,
+          name: neighbors[0].image_id,
+          path: neighbors[0].img_link.replace(":20716", ":8005").replace("jpg", "webp"),
+        }
+      : null;
+
+    // Neighbor[2]
+    const neighbor2 = neighbors[2]
+      ? {
+          id: neighbors[2].record_id,
+          name: neighbors[2].image_id,
+          path: neighbors[2].img_link.replace(":20716", ":8005").replace("jpg", "webp"),
+        }
+      : null;
+
+    // Filter out nulls in case neighbors[0] or [2] is missing
+    const image_list = [originalImage, neighbor0, neighbor2].filter(Boolean);
+
+    const formattedDateTime = formatDateTime(item.date, item.time);
+
+    return {
+      cluster_name: item.location + "---" + formattedDateTime,
+      image_list: image_list,
+    };
+  });
+
+
+  console.log("Length of neighbor for each image:", transformedResults.map(c => c.image_list[0].neighbors.length));
 
   return {
     status: String(data.status),  // assuming data.status is 200 or similar
@@ -636,10 +737,10 @@ function transformResponseFeedback(data: any): SearchReponse[] | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace(":20716", ":8005"),
+        name: item.image_id.split("/").pop(),
+        path: item.img_link.replace(":20716", ":8005").replace("jpg", "webp"),
         time: item.time,
         activity: item.activity,
-        image_id: item.image_id,
         ocr: item.ocr,
         location: item.location,
         video_id: item.video_id,
@@ -655,10 +756,10 @@ function transformResponseFeedback(data: any): SearchReponse[] | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace(":20716", ":8005"),
+        name: item.image_id.split("/").pop(),
+        path: item.img_link.replace(":20716", ":8005").replace("jpg", "webp"),
         time: item.time,
         activity: item.activity,
-        image_id: item.image_id,
         ocr: item.ocr,
         location: item.location,
         video_id: item.video_id,
@@ -683,6 +784,31 @@ function transformResponseFeedback(data: any): SearchReponse[] | undefined {
       state_id: dummyStateId,
     },
   ];
+}
+
+
+function formatDateTime(dateStr: string, timeStr: string) {
+  const datetime = new Date(`${dateStr}T${timeStr}`);
+
+  const weekday = datetime.toLocaleDateString('en-US', { weekday: 'long' });
+  const day = String(datetime.getDate()).padStart(2, '0');
+  const month = String(datetime.getMonth() + 1).padStart(2, '0');
+  const year = datetime.getFullYear();
+
+  const hour = datetime.getHours();
+  let partOfDay = '';
+
+  if (hour < 12) {
+    partOfDay = 'Morning';
+  } else if (hour < 17) {
+    partOfDay = 'Afternoon';
+  } else if (hour < 21) {
+    partOfDay = 'Evening';
+  } else {
+    partOfDay = 'Night';
+  }
+
+  return `${weekday} ${partOfDay}, ${day}/${month}/${year}`;
 }
 
 

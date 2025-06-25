@@ -82,7 +82,9 @@ export type ImageResponse = {
   id: string;
   path: string;
   name: string;
-  location: string
+  location: string;
+  date: string;
+  time: string;
 }
 
 export type SearchReponse = {

@@ -17,6 +17,30 @@ import { MetadataImagesResponse, ValidationErrorResponse } from "types";
 import { SearchRelatedRes, tabFilter, TimelineSectionProps } from "./types";
 import "./styles.sass";
 
+function formatDateTime(dateStr: string, timeStr: string) {
+  const datetime = new Date(`${dateStr}T${timeStr}`);
+
+  const weekday = datetime.toLocaleDateString('en-US', { weekday: 'long' });
+  const day = String(datetime.getDate()).padStart(2, '0');
+  const month = String(datetime.getMonth() + 1).padStart(2, '0');
+  const year = datetime.getFullYear();
+
+  const hour = datetime.getHours();
+  let partOfDay = '';
+
+  if (hour < 12) {
+    partOfDay = 'Morning';
+  } else if (hour < 17) {
+    partOfDay = 'Afternoon';
+  } else if (hour < 21) {
+    partOfDay = 'Evening';
+  } else {
+    partOfDay = 'Night';
+  }
+
+  return `${weekday} ${partOfDay}, ${day}/${month}/${year}`;
+}
+
 export function TimelineSection({
   imageId,
   model,
@@ -29,6 +53,7 @@ export function TimelineSection({
     setOpenCarousel,
     setSelectedImagesTimeline,
     submit,
+    selectedViewTimeline,
     userMode,
   } = useHomepage();
 
@@ -68,13 +93,13 @@ export function TimelineSection({
     name: string;
   }[] = [
     { value: "timeline", name: "Timeline" },
-    { value: "location", name: "Location" },
+    // { value: "location", name: "Location" },
     { value: "similar", name: "Relevance" },
   ];
 
   const subTitleDictionary = {
     timeline: "Temporally nearby Images",
-    location: "Relevant images at the same location",
+    // location: "Relevant images at the same location",
     similar: "Visually similar images of the selected image",
   }
 
@@ -83,7 +108,7 @@ export function TimelineSection({
     setOpenCarousel(true);
   }, []);
 
-  const onCardClick = useCallback((imageId: string) => {
+  const onCardClick = useCallback((imageId: string, imageName: string) => {
     setCardImageList((prev) => {
       if (!prev) return prev;
 
@@ -106,7 +131,7 @@ export function TimelineSection({
           }
           return {
             ...img,
-            selected: img.id === imageId && !img.selected,
+            selected: img.name === imageName && !img.selected,
           };
         }),
       }));
@@ -127,7 +152,7 @@ export function TimelineSection({
       return updated;
     });
 
-    setSelectedImagesTimeline([imageId]);
+    setSelectedImagesTimeline([{id: imageId, name: imageName}]);
   }, []);
 
   const fetchRelatedImages = useCallback(
@@ -176,7 +201,7 @@ export function TimelineSection({
             images: [
               {
                 id: item.record_id,
-                path: item.img_link.replace(":20716", ":8005"),
+                path: item.img_link.replace(":20716", ":8005").replace("jpg", "webp"),
                 name: item.image_id,
                 location: item.location ?? "", 
                 latitude: item.latitude ?? 41,
@@ -197,15 +222,6 @@ export function TimelineSection({
   },
   [onZoomClick, onCardClick]
 );
-
-
-  // const onSubmitSelectedImages = useCallback((e: MouseEvent<HTMLButtonElement>) => {
-  //     e.preventDefault();
-
-  //     // do something with the selected images
-  //     // console.log('Selected images:', cardImageList?.filter((item) => item.images[0].selected) || []);
-  // }, [cardImageList]);
-
   // fetch related images when imageId or currentTabFilter changes
   useEffect(() => {
     if (imageId === "") {
@@ -225,7 +241,8 @@ export function TimelineSection({
   // get the number of selected images
   useEffect(() => {
     if (!latestImgSelected) {
-      setTitle("Loading...");
+      setTitle(`${selectedViewTimeline.location}`);
+      setSubTitle(`${formatDateTime(selectedViewTimeline.date, selectedViewTimeline.time)}`);
       return;
     }
     const matched = cardImageList?.flatMap(item => item.images).find(img => img.id === latestImgSelected.id);
@@ -275,7 +292,9 @@ export function TimelineSection({
     >
       <div className="timeline-section__header">
         <div className="timeline-section__header__info">
-          <p className="timeline-section__header__info__title">{title}</p>
+          <p className="timeline-section__header__info__title">
+            {title}
+          </p>
           <p className="timeline-section__header__info__subtitle">
             {subTitle}
           </p>

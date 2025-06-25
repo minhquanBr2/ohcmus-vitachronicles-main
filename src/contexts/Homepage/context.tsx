@@ -31,13 +31,13 @@ type HomepageFields = {
 	notSearchYet?: boolean;
 	loading?: boolean;
 	enableFetchText?: boolean;
-	selectedImages: string[];
-	selectedImagesTimeline: string[];
+	selectedImages: { id: string; name: string }[];
+	selectedImagesTimeline: { id: string; name: string }[];
 	likeImages: string[];
 	dislikeImages: string[];
 	selectedZoomIndex: number;
 	selectedZoomCluster: ImageResponse[];
-	selectedViewTimeline: string;
+	selectedViewTimeline: { id: string; name: string; location: string; date: string; time: string } | null;
 	openCarousel: boolean;
 	openTimeline: boolean;
 
@@ -52,13 +52,13 @@ type HomepageFields = {
 	setEnableFetchText?: (value: boolean) => void;
 	uploadImage?: (e: React.ChangeEvent<HTMLInputElement>) => Promise<void>;
 
-	setSelectedImages: (Dispatch<SetStateAction<string[]>>) | ((value: string[]) => void);
-	setSelectedImagesTimeline: (Dispatch<SetStateAction<string[]>>) | ((value: string[]) => void);
+	setSelectedImages: (Dispatch<SetStateAction<{ id: string; name: string }[]>>) | ((value: { id: string; name: string }[]) => void);
+	setSelectedImagesTimeline: (Dispatch<SetStateAction<{ id: string; name: string }[]>>) | ((value: { id: string; name: string }[]) => void);
 	setLikeImages: (Dispatch<SetStateAction<string[]>>) | ((value: string[]) => void);
 	setDislikeImages: (Dispatch<SetStateAction<string[]>>) | ((value: string[]) => void);
 	setSelectedZoomIndex: (value: number) => void;
 	setSelectedZoomCluster: (value: ImageResponse[]) => void;
-	setSelectedViewTimeline: (value: string) => void;
+	setSelectedViewTimeline: (value: { id: string; name: string; location: string; date: string; time: string }) => void;
 	setOpenCarousel: (value: boolean) => void;
 	setOpenTimeline: (value: boolean) => void;
 	onSubmitFeedback: () => void;
@@ -104,7 +104,7 @@ export const HomepageContext = createContext<HomepageFields>({
 	dislikeImages: [],
 	selectedZoomIndex: 0,
 	selectedZoomCluster: [],
-	selectedViewTimeline: '',
+	selectedViewTimeline: null,
 	openCarousel: false,
 	openTimeline: false,
 
@@ -114,14 +114,14 @@ export const HomepageContext = createContext<HomepageFields>({
 	setModel: (value: string) => { },
 	setMode: (value: string) => { },
 	setUserMode: (value: 'novice' | 'expert') => { },
-	setSelectedImages: (value: string[]) => { },
-	setSelectedImagesTimeline: (value: string[]) => { },
+	setSelectedImages: (value: { id: string; name: string }[]) => { },
+	setSelectedImagesTimeline: (value: { id: string; name: string }[]) => { },
 	setDislikeImages: (value: string[]) => { },
 	setLikeImages: (value: string[]) => { },
 	setDisplayType: (value: string) => { },
 	setSelectedZoomIndex: (value: number) => { },
 	setSelectedZoomCluster: (value: ImageResponse[]) => { },
-	setSelectedViewTimeline: (value: string) => { },
+	setSelectedViewTimeline: (value: { id: string; name: string; location: string; date: string; time: string } | null) => { },
 	setOpenCarousel: (value: boolean) => { },
 	setOpenTimeline: (value: boolean) => { },
 	onSubmitFeedback: () => { },
@@ -130,6 +130,7 @@ export const HomepageContext = createContext<HomepageFields>({
 	submit: (page: 'section-timeline' | 'search-page' | 'qa', isqa: boolean) => { },
 	loadingSubmit: false,
 	setLoadingSubmit: (value: boolean) => { },
+	submitSingleImage: (imageName: string) => { },
 
 	qa: '',
 	setQa: (value: string) => { },

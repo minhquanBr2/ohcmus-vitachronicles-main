@@ -13,13 +13,13 @@ export type CardImageProps = Omit<BaseComponentProps, 'children'> & {
     /** size small only have zoom button */
     size?: 'small' | 'big';
     /** onclick on the area of the card */
-    onClick?: (imageId: string) => void;
+    onClick?: (imageId: string, imageName: string) => void;
     /** like button onclick */
     onLike?: (imageId: string) => void;
     /** delete button onclick */
     onDislike?: (imageId: string) => void;
     /** view timeline */
-    onViewTimeline?: (imageId: string) => void;
+    onViewTimeline?: (imageId: string, imageName: string, location: string, date: string, time: string) => void;
     /** zoom image button */
     onZoom?: (index: number) => void;
 };

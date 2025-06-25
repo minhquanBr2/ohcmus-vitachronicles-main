@@ -55,20 +55,29 @@ export default function HomePage() {
                 : dislikeImages.includes(img.id)
                 ? "dislike"
                 : undefined,
-              selected: selectedImages.includes(img.id),
+              selected: selectedImages.some((image) => image.id === img.id)
             })),
-            title: item.cluster_name.split("\n")[0],
-            subtitle: item.cluster_name.split("\n")[1],
+            title: item.cluster_name.split("---")[0],
+            subtitle: item.cluster_name.split("---")[1],
             display: displayType as CardImageProps["display"],
-            onClick: (imageId: string) => {
-              setSelectedImages(
-                selectedImages.includes(imageId)
-                  ? selectedImages.filter((item) => item !== imageId)
-                  : [...selectedImages, imageId]
-              );
+            onClick: (imageId: string, imageName: string) => {
+              setSelectedImages(prevSelected => {
+                const isSelected = prevSelected.some((image) => image.id === imageId); 
+                if (isSelected) {
+                  return prevSelected.filter(item => item.id !== imageId);
+                } else {
+                  return [...prevSelected, { id: imageId, name: imageName }];
+                }
+              });
             },
-            onViewTimeline: (imageId: string) => {
-              setSelectedViewTimeline(imageId);
+            onViewTimeline: (imageId: string, imageName: string, location: string, date: string, time: string) => {
+              setSelectedViewTimeline({
+                id: imageId,
+                name: imageName,
+                location: location,
+                date: date,
+                time: time,
+              });
               setOpenTimeline(true);
             },
             onLike: (imageId: string) => {
@@ -148,7 +157,7 @@ export default function HomePage() {
 
       <TimelineSectionWrapper
         open={openTimeline}
-        imageId={selectedViewTimeline as TimelineSectionWrapperProps["model"]}
+        imageId={selectedViewTimeline?.id || ""}
         onClose={onCloseTimeline}
         model={model as TimelineSectionProps["model"]}
       />

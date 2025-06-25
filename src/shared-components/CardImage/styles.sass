@@ -243,6 +243,9 @@
             min-width: 0
             overflow: hidden
             padding: var(--card-image-content-section-padding)
+            display: flex
+            flex-direction: column
+            gap: 0.25rem
 
             &__title
                 font-family: 'Inter', sans-serif
@@ -250,9 +253,7 @@
                 font-weight: 500
                 line-height: 1.225rem
                 color: #323232
-                white-space: nowrap
-                overflow: hidden
-                text-overflow: ellipsis
+                white-space: normal
 
             &__subtitle
                 font-family: 'Inter', sans-serif
@@ -260,9 +261,7 @@
                 font-weight: 400
                 line-height: 1rem
                 color: #475467
-                white-space: nowrap
-                overflow: hidden
-                text-overflow: ellipsis
+                white-space: normal
 
         &__button-suffix
             background-color: transparent

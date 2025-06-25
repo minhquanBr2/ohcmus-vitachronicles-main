@@ -25,7 +25,7 @@ export function QAPopUp() {
   const { refs, context } = useFloating({
     open: openQAPopUp,
     onOpenChange: setOpenQAPopUp,
-    placement: "bottom", // anchored below the button
+    placement: "top-start", // anchored below the button
   });
 
   // 🔧 Manually bind the reference on mount

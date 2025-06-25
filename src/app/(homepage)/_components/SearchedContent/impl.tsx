@@ -47,6 +47,5 @@ export function SearchedContent({ items, className, style }: SearchedContentProp
                     </div>
                 </>
         }
-        <QAPopUp />
     </div >
 }
