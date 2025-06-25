@@ -53,6 +53,7 @@ export function TimelineSection({
     setOpenCarousel,
     setSelectedImagesTimeline,
     submit,
+    submitSingleImage,
     selectedViewTimeline,
     userMode,
   } = useHomepage();
@@ -74,6 +75,8 @@ export function TimelineSection({
     location: string;
     latitude: number;
     longitude: number;
+    date: string;
+    time: string;
   } | null>(null);
   const [location, setLocation] = useState<{
     latitude: number;
@@ -127,6 +130,8 @@ export function TimelineSection({
               latitude: img.latitude,
               longitude: img.longitude,
               location: img.location,
+              time: img.time,
+              date: img.date,
             };
           }
           return {
@@ -202,14 +207,16 @@ export function TimelineSection({
               {
                 id: item.record_id,
                 path: item.img_link.replace(":20716", ":8005").replace("jpg", "webp"),
-                name: item.image_id,
+                name: item.image_id.split("/").pop(),
                 location: item.location ?? "", 
                 latitude: item.latitude ?? 41,
                 longitude: item.longitude ?? 29,
+                date: item.date ?? "",
+                time: item.time ?? "",
                 selected: false,
               },
             ],
-            title: item.name,
+            title: item.time + ", " + item.date.split("-").reverse().join("/"),
             size: "small",
             onZoom: onZoomClick,
             onClick: onCardClick,
@@ -240,15 +247,15 @@ export function TimelineSection({
 
   // get the number of selected images
   useEffect(() => {
-    if (!latestImgSelected) {
+    if (true) {
       setTitle(`${selectedViewTimeline.location}`);
       setSubTitle(`${formatDateTime(selectedViewTimeline.date, selectedViewTimeline.time)}`);
       return;
     }
-    const matched = cardImageList?.flatMap(item => item.images).find(img => img.id === latestImgSelected.id);
-    if (matched && matched.time && matched.location) {
-      setTitle(`${matched.location} - ${dayjs(matched.time).format("DD/MM/YYYY")}`);
-    }
+    // const matched = cardImageList?.flatMap(item => item.images).find(img => img.id === latestImgSelected.id);
+    // if (matched && matched.time && matched.location) {
+    //   setTitle(`${matched.location} - ${dayjs(matched.time).format("DD/MM/YYYY")}`);
+    // }
   }, [latestImgSelected, cardImageList]);
 
   // get location of the selected image from metadata
@@ -357,11 +364,22 @@ export function TimelineSection({
               {(latestImgSelected !== null && latestImgSelected.location && latestImgSelected.name) && (
                 <div className='timeline-section__body__panel__panel-wrapper__selected-image__content-wrapper'>
                     <div className='timeline-section__body__panel__panel-wrapper__selected-image__content-wrapper__content-section'>
-                    {latestImgSelected.name && <p className='timeline-section__body__panel__panel-wrapper__selected-image__content-wrapper__content-section__title'>{latestImgSelected.name.split("/")[2]}</p>}
-                    {latestImgSelected.location && <p className='timeline-section__body__panel__panel-wrapper__selected-image__content-wrapper__content-section__subtitle'>{latestImgSelected.location}</p>}
+                      {latestImgSelected.location && 
+                        <p className='timeline-section__body__panel__panel-wrapper__selected-image__content-wrapper__content-section__title'> {latestImgSelected.location}
+                        </p>
+                      }
+                      {latestImgSelected.date && latestImgSelected.time &&
+                        <p className='timeline-section__body__panel__panel-wrapper__selected-image__content-wrapper__content-section__subtitle'>
+                          {formatDateTime(latestImgSelected.date, latestImgSelected.time)}
+                        </p>
+                      }
                     </div>
                     <div className='timeline-section__body__panel__panel-wrapper__selected-image__content-wrapper__button-suffix'
-                        onClick={() => onClick?.(images[index].id)}
+                        onClick={() => {
+                            if (latestImgSelected.name) {
+                                submitSingleImage(latestImgSelected.name);
+                            }
+                        }}
                     >
                         <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M7.33516 9.66484L15.5246 1.47541M7.43467 9.92071L9.48445 15.1916C9.66503 15.6559 9.75531 15.8881 9.88541 15.9559C9.99819 16.0146 10.1325 16.0147 10.2454 15.9561C10.3756 15.8885 10.4661 15.6564 10.6472 15.1923L15.7874 2.02075C15.9509 1.60178 16.0326 1.39229 15.9879 1.25843C15.949 1.14218 15.8578 1.05095 15.7416 1.01212C15.6077 0.9674 15.3982 1.04915 14.9793 1.21265L1.80773 6.35276C1.34361 6.53388 1.11154 6.62444 1.04391 6.75462C0.985287 6.86746 0.985366 7.00181 1.04413 7.11459C1.11191 7.24469 1.34408 7.33497 1.80841 7.51555L7.07929 9.56533C7.17354 9.60199 7.22067 9.62032 7.26035 9.64862C7.29553 9.67371 7.32629 9.70447 7.35138 9.73965C7.37968 9.77933 7.39801 9.82646 7.43467 9.92071Z" stroke="#323232" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
