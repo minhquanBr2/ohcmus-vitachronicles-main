@@ -2,11 +2,11 @@
 import React, { useState, useRef } from 'react';
 import './styles.sass';
 
+
 export function VoiceButton() {
   const [isRecording, setIsRecording] = useState(false);
   const [transcript, setTranscript] = useState('');
   const [loading, setLoading] = useState(false);
-
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
 
@@ -76,7 +76,9 @@ export function VoiceButton() {
         });
 
         const text = await response.text();
-        setTranscript(text);
+        // setTranscript(text);
+        // NEW: Set the search context with the transcription
+        setSearch(text);
       } catch (err) {
         console.error(err);
         setTranscript('Transcription failed.');
