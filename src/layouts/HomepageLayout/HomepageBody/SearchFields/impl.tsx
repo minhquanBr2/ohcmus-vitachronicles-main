@@ -3,6 +3,7 @@ import { BasicSearchFields } from './BasicSearchFields';
 import { SearchFieldsTitle } from './SearchFieldsTitle';
 import './styles.sass';
 import { AdvanceSearchFieldsV2 } from './AdvanceSearchFieldsV2';
+// import { VoiceButton } from './VoiceSearchButton';
 
 export function SearchFields() {
   const { notSearchYet } = useHomepage();
@@ -15,6 +16,7 @@ export function SearchFields() {
       }
       <BasicSearchFields />
       <AdvanceSearchFieldsV2 />
+      {/* <VoiceButton /> */}
     </div>
   );
 }
