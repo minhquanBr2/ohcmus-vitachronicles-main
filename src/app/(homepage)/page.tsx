@@ -62,14 +62,11 @@ export default function HomePage() {
             subtitle: item.cluster_name.split("---")[1],
             display: displayType as CardImageProps["display"],
             onClick: (imageId: string, imageName: string) => {
-              setSelectedImages(prevSelected => {
-                const isSelected = prevSelected.some((image) => image.id === imageId); 
-                if (isSelected) {
-                  return prevSelected.filter(item => item.id !== imageId);
-                } else {
-                  return [...prevSelected, { id: imageId, name: imageName }];
-                }
-              });
+              const isSelected = selectedImages.some(image => image.id === imageId);
+              const newSelected = isSelected ? 
+                selectedImages.filter(image => image.id !== imageId) :
+                [...selectedImages, { id: imageId, name: imageName }];
+              setSelectedImages(newSelected);
             },
             onViewTimeline: (imageId: string, imageName: string, location: string, date: string, time: string) => {
               setSelectedViewTimeline({

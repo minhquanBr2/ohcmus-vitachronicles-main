@@ -203,7 +203,7 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
         .then((response) => {
           const transformedData = transformResponse(response.data);
           setSearchResult(transformedData);
-          setStateId(transformedData.state_id);
+          setStateId(transformedData?.state_id || null);
         })
         .catch((error) => {
           console.log(error);
@@ -428,7 +428,7 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
         .then((response) => {
           const transformedData = transformResponse(response.data);
           setSearchResult(transformedData);
-          setStateId(transformedData.state_id);
+          setStateId(transformedData?.state_id || null);
 
           // Optional: You can still save basic history here
           addHistory({
@@ -493,7 +493,10 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
 
     const allImages = searchResult.results.flatMap(cluster => cluster.image_list);
 
-    let clusteredResults: SearchReponse["results"] = [];
+    let clusteredResults: Array<{
+      cluster_name: string;
+      image_list: ImageResponse[];
+    }> = [];
 
     if (mode === "timeline") {
       const groupedByDate: Record<string, ImageResponse[]> = {};
@@ -510,8 +513,8 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
           image_list: images.sort((a, b) => a.time.localeCompare(b.time)),
         }))
         .sort((a, b) => {
-          const maxScoreA = Math.max(...a.image_list.map(img => img.score ?? 0));
-          const maxScoreB = Math.max(...b.image_list.map(img => img.score ?? 0));
+          const maxScoreA = Math.max(...a.image_list.map(img => img?.score ?? 0));
+          const maxScoreB = Math.max(...b.image_list.map(img => img?.score ?? 0));
           return maxScoreB - maxScoreA;
         });
 
@@ -713,7 +716,7 @@ function transformResponse(data: any): SearchReponse | undefined {
   });
 
 
-  console.log("Length of neighbor for each image:", transformedResults.map(c => c.image_list[0].neighbors.length));
+  console.log("Length of neighbor for each image:", transformedResults.map((c: { image_list: { neighbors: string | any[]; }[]; }) => c.image_list[0].neighbors.length));
 
   return {
     status: String(data.status),  // assuming data.status is 200 or similar

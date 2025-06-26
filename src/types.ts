@@ -83,19 +83,21 @@ export type ImageResponse = {
   path: string;
   name: string;
   location: string;
+  latitude: number;
+  longitude: number;
   date: string;
   time: string;
+  score: number;
 }
 
 export type SearchReponse = {
   status: string,
   mode: string,
-  results: [
+  results: 
     {
       cluster_name: string,
       image_list: ImageResponse[]
-    }
-  ],
+    }[],
   state_id: string,
 }
 

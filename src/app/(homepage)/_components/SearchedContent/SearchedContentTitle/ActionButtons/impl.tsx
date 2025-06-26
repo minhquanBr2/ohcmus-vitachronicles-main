@@ -34,7 +34,7 @@ export function ActionButtons({
 
   useEffect(() => {
     if (userMode === 'novice' && viewValue !== 'single') {
-      onChangeViewValue('single');
+      onChangeViewValue?.('single');
     }
   }, [userMode, viewValue, onChangeViewValue]);
 

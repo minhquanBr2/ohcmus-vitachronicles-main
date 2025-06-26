@@ -1,6 +1,6 @@
 import { BaseComponentProps } from 'types';
 
-export type tabFilter = 'timeline' | 'location' | 'similar';
+export type tabFilter = 'timeline' | 'similar';
 
 export type TimelineSectionProps = Omit<BaseComponentProps, 'children'> & {
   imageId: string;

@@ -21,7 +21,7 @@ export function TagInput({
   const inputSearchRef = useRef<HTMLInputElement>(null);
   const [mode, setMode] = useState<"date" | "month">("month");
 
-  const handleDateChange = (date: Date) => {
+  const handleDateChange = (date: Date | null) => {
     const formatted =
       mode === "month"
         ? dayjs(date).format("YYYY-MM")

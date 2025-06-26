@@ -67,6 +67,7 @@ type HomepageFields = {
 	setLoadingSubmit: (value: boolean) => void;
 
 	submit: (page: 'section-timeline' | 'search-page' | 'qa', isqa: boolean) => void;
+	submitSingleImage: (imageName: string) => void;
 	qa: string;
 	setQa: (value: string) => void;
 	openQAPopUp: boolean;
@@ -97,7 +98,7 @@ export const HomepageContext = createContext<HomepageFields>({
 
 	model: '',
 	mode: '',
-	userMode: 'novice',
+	userMode: '',
 	selectedImages: [],
 	selectedImagesTimeline: [],
 	likeImages: [],
@@ -113,7 +114,7 @@ export const HomepageContext = createContext<HomepageFields>({
 
 	setModel: (value: string) => { },
 	setMode: (value: string) => { },
-	setUserMode: (value: 'novice' | 'expert') => { },
+	setUserMode: (value: string) => { },
 	setSelectedImages: (value: { id: string; name: string }[]) => { },
 	setSelectedImagesTimeline: (value: { id: string; name: string }[]) => { },
 	setDislikeImages: (value: string[]) => { },
@@ -136,6 +137,7 @@ export const HomepageContext = createContext<HomepageFields>({
 	setQa: (value: string) => { },
 	openQAPopUp: false,
 	setOpenQAPopUp: (value: boolean) => { },
+	qaButtonRef: { current: null } as React.RefObject<HTMLButtonElement>,
 
 	history: [],
 	addHistory: (value: HistoryProps) => { },

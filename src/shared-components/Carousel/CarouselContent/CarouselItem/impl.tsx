@@ -19,7 +19,13 @@ export function CarouselItem({ img, onClick, className, style }: CarouselItemPro
     const imgUrl = useMemo(() => img ? img.path : null, [img]);
 
     const onViewTimeline = useCallback(() => {
-        setSelectedViewTimeline(img.id);
+        setSelectedViewTimeline({
+            id: img.id,
+            name: img.name,
+            location: img.location,
+            date: img.date,
+            time: img.time,
+        });
         setOpenCarousel(false);
         setOpenTimeline(true);
     }, [img]);

@@ -68,7 +68,7 @@ export function TimelineSection({
   const [currentTabFilter, setCurrentTabFilter] =
     useState<tabFilter>("timeline");
   const [numSelectedImages, setNumSelectedImages] = useState<number>(0);
-  const [latestImgSelected, setLatestImgSelected] = useState<{
+  type LatestImgSelected = {
     id: string;
     name: string;
     path: string;
@@ -77,7 +77,9 @@ export function TimelineSection({
     longitude: number;
     date: string;
     time: string;
-  } | null>(null);
+  };
+
+  const [latestImgSelected, setLatestImgSelected] = useState<LatestImgSelected | null>(null);
   const [location, setLocation] = useState<{
     latitude: number;
     longitude: number;
@@ -115,7 +117,16 @@ export function TimelineSection({
     setCardImageList((prev) => {
       if (!prev) return prev;
 
-      let selectedImageMeta: { id: string; path: string; latitude: number; longitude: number; location: string; time: string; date: string } | null = null;
+      let selectedImageMeta: { 
+        id: string; 
+        name: string;
+        path: string; 
+        latitude: number; 
+        longitude: number; 
+        location: string; 
+        time: string; 
+        date: string; 
+      } | null = null;
 
       const updated = prev.map((item) => ({
         ...item,
@@ -145,9 +156,9 @@ export function TimelineSection({
         console.log("Selected Image Meta:", selectedImageMeta);
         setLatestImgSelected(selectedImageMeta);
         setLocation({
-          latitude: selectedImageMeta.latitude,
-          longitude: selectedImageMeta.longitude,
-          location: selectedImageMeta.location,
+          latitude: selectedImageMeta['latitude'] ?? 0,
+          longitude: selectedImageMeta['longitude'] ?? 0,
+          location: selectedImageMeta['location'] ?? "",
         });
       } else {
         setLatestImgSelected(null);
@@ -173,9 +184,9 @@ export function TimelineSection({
       apiUrl = "http://158.37.65.49:8002/explore/explore_neighbor_images";
       payload.image_id = id;
       payload.span = 15;
-    } else if (filter === "location") {
-      apiUrl = "http://158.37.65.49:8002/explore/explore_similar_images";
-      payload.image_ids = [id];
+    // } else if (filter === "location") {
+    //   apiUrl = "http://158.37.65.49:8002/explore/explore_similar_images";
+    //   payload.image_ids = [id];
     } else if (filter === "similar") {
       apiUrl = "http://158.37.65.49:8002/explore/explore_similar_images";
       payload.image_ids = [id];
@@ -202,7 +213,7 @@ export function TimelineSection({
         setSelectedZoomCluster(imageList);
 
         setCardImageList(
-          imageList.map((item) => ({
+          imageList.map((item: any) => ({
             images: [
               {
                 id: item.record_id,
@@ -237,7 +248,7 @@ export function TimelineSection({
       return;
     }
 
-    setSubTitle(subTitleDictionary[currentTabFilter]);
+    setSubTitle(subTitleDictionary[currentTabFilter] );
 
     setLatestImgSelected(null);
     setFetchingData(true);
@@ -249,8 +260,8 @@ export function TimelineSection({
   // get the number of selected images
   useEffect(() => {
     if (true) {
-      setTitle(`${selectedViewTimeline.location}`);
-      setSubTitle(`${formatDateTime(selectedViewTimeline.date, selectedViewTimeline.time)}`);
+      setTitle(`${selectedViewTimeline?.location}`);
+      setSubTitle(`${formatDateTime(selectedViewTimeline?.date || "", selectedViewTimeline?.time || "")}`);
       return;
     }
     // const matched = cardImageList?.flatMap(item => item.images).find(img => img.id === latestImgSelected.id);
@@ -404,6 +415,7 @@ export function TimelineSection({
                   <Map
                     latitude={location.latitude}
                     longitude={location.longitude}
+                    locationName=""
                   />
                 ) : latestImgSelected !== null && loadingLocation ? (
                   <Loading />
