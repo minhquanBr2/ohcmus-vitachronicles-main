@@ -55,7 +55,8 @@ export default function HomePage() {
                 : dislikeImages.includes(img.id)
                 ? "dislike"
                 : undefined,
-              selected: selectedImages.some((image) => image.id === img.id)
+              selected: selectedImages.some((image) => image.id === img.id),
+              original: false,
             })),
             title: item.cluster_name.split("---")[0],
             subtitle: item.cluster_name.split("---")[1],

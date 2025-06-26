@@ -47,6 +47,7 @@ export function CardImage({
                                 card-image__image-section__overlay-section
                                 card-image__image-section__overlay-section--${images[index].reaction !== undefined ? images[index].reaction : 'none'}
                                 card-image__image-section__overlay-section--${images[index].selected ? 'selected' : 'unselected'}
+                                card-image__image-section__overlay-section--${images[index].original ? 'original' : 'not-original'}
                             `}>
                                 <div className='card-image__image-section__overlay-section__btn-group' onClick={() => onClick?.(images[index].id, images[index].name)}>
                                     {size !== 'small' && (<>

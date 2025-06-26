@@ -172,7 +172,7 @@ export function TimelineSection({
     if (filter === "timeline") {
       apiUrl = "http://158.37.65.49:8002/explore/explore_neighbor_images";
       payload.image_id = id;
-      payload.span = 100;
+      payload.span = 15;
     } else if (filter === "location") {
       apiUrl = "http://158.37.65.49:8002/explore/explore_similar_images";
       payload.image_ids = [id];
@@ -214,6 +214,7 @@ export function TimelineSection({
                 date: item.date ?? "",
                 time: item.time ?? "",
                 selected: false,
+                original: item.record_id === imageId,
               },
             ],
             title: item.time + ", " + item.date.split("-").reverse().join("/"),

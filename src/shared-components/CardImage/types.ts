@@ -5,6 +5,7 @@ export type CardImageProps = Omit<BaseComponentProps, 'children'> & {
     images: (ImageResponse & {
         reaction?: 'like' | 'dislike';
         selected: boolean;
+        original: boolean;
     })[];
     title?: string;
     subtitle?: string;
