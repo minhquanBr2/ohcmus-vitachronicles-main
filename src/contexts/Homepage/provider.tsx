@@ -184,7 +184,7 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
 
       axios
         .post(
-          "http://158.37.65.49:8002/search/search_with_image_query", {
+          "http://158.39.201.121:20721/search/search_with_image_query", {
             // mode: mode === "similar" ? "moment" : mode,
             // urls: null,
             image_base64: await new Promise((resolve, reject) => {
@@ -221,7 +221,7 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
   const onSubmitFeedback = useCallback(() => {
   setLoading(true);
     axios
-      .post("http://158.37.65.49:8002/feedback", {
+      .post("http://158.39.201.121:20721/feedback", {
         dataset: "lsc24",
         model: "clips",
         dislike: {
@@ -361,7 +361,7 @@ export function HomepageProvider({ children }: HomepageProviderProps) {
       setShowAdvancedSearches(false);
 
       axios
-        .post("http://158.37.65.49:8002/search/search_with_text_query", {
+        .post("http://158.39.201.121:20721/search/search_with_text_query", {
           dataset: "lsc24",
           model: "clips",
           text_query: search,
@@ -593,7 +593,7 @@ function transformResponse(data: any): SearchReponse | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace("158.37.65.49", "10.0.1.21"),
+        path: item.img_link.replace("server.selab.edu.vn:20716", "158.39.201.121:20723"),
         time: item.time,
         activity: item.activity,
         image_id: item.image_id,
@@ -629,7 +629,7 @@ function transformResponseFeedback(data: any): SearchReponse[] | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace("158.37.65.49", "10.0.1.21"),
+        path: item.img_link.replace("server.selab.edu.vn:20716", "158.39.201.121:20723"),
         time: item.time,
         activity: item.activity,
         image_id: item.image_id,
@@ -648,7 +648,7 @@ function transformResponseFeedback(data: any): SearchReponse[] | undefined {
     image_list: [
       {
         id: item.record_id,
-        path: item.img_link.replace("158.37.65.49", "10.0.1.21"),
+        path: item.img_link.replace("server.selab.edu.vn:20716", "158.39.201.121:20723"),
         time: item.time,
         activity: item.activity,
         image_id: item.image_id,

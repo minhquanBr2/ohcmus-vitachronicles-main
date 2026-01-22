@@ -135,14 +135,14 @@ export function TimelineSection({
     };
 
     if (filter === "timeline") {
-      apiUrl = "http://158.37.65.49:8002/explore/explore_neighbor_images";
+      apiUrl = "http://158.39.201.121:20721/explore/explore_neighbor_images";
       payload.image_id = id;
       payload.span = 100;
     } else if (filter === "location") {
-      apiUrl = "http://158.37.65.49:8002/explore/explore_similar_images";
+      apiUrl = "http://158.39.201.121:20721/explore/explore_similar_images";
       payload.image_ids = [id];
     } else if (filter === "similar") {
-      apiUrl = "http://158.37.65.49:8002/explore/explore_similar_images";
+      apiUrl = "http://158.39.201.121:20721/explore/explore_similar_images";
       payload.image_ids = [id];
     } else {
       notify("Unknown tab filter mode", "error");
@@ -171,7 +171,7 @@ export function TimelineSection({
             images: [
               {
                 id: item.record_id,
-                path: item.img_link.replace("158.37.65.49", "10.0.1.21"),
+                path: item.img_link.replace("server.selab.edu.vn:20716", "158.39.201.121:20723"),
                 name: item.image_id,
                 location: item.location, 
                 selected: false,
